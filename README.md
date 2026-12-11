@@ -5,16 +5,11 @@ Official Homebrew tap for **Wuvex** (`wuvex-server` v0.9.0).
 ## Install
 
 ```sh
+brew tap wuvex/tap
+brew trust wuvex/tap   # required on Homebrew 7.0+
 brew install wuvex/tap/wuvex-server
 # or using the short alias:
 brew install wuvex/tap/server
-```
-
-Or tap once and install directly:
-
-```sh
-brew tap wuvex/tap
-brew install wuvex-server
 ```
 
 ## Run as a background service
