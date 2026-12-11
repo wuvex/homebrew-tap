@@ -7,27 +7,21 @@ class WuvexServer < Formula
   version "0.9.0"
   license :cannot_represent
 
+  if OS.mac?
+    url "https://server.wuvex.net/releases/v0.9.0/wuvex-v0.9.0-universal-apple-darwin.tar.gz"
+    sha256 "2b2641711b0fbf476fa49f3c57f994889ac90f75c038ccaec2dd274f423c115e"
+  elsif OS.linux? && Hardware::CPU.arm?
+    url "https://server.wuvex.net/releases/v0.9.0/wuvex-v0.9.0-aarch64-unknown-linux-musl.tar.gz"
+    sha256 "63f38b9897c310948f44eb497b56d92eb31f83b0b62dab3ab5b8da7a118e525a"
+  elsif OS.linux?
+    url "https://server.wuvex.net/releases/v0.9.0/wuvex-v0.9.0-x86_64-unknown-linux-musl.tar.gz"
+    sha256 "5a2db954b5e0e2cff98b90a6a13affa123f1d03dde0c6e99e77f6466e83e1cc3"
+  end
+
   livecheck do
     url "https://server.wuvex.net/releases/manifest.json"
     strategy :json do |json|
       json.dig("channels", "stable", "version")
-    end
-  end
-
-  on_macos do
-    url "https://server.wuvex.net/releases/v0.9.0/wuvex-v0.9.0-universal-apple-darwin.tar.gz"
-    sha256 "2b2641711b0fbf476fa49f3c57f994889ac90f75c038ccaec2dd274f423c115e"
-  end
-
-  on_linux do
-    on_arm do
-      url "https://server.wuvex.net/releases/v0.9.0/wuvex-v0.9.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "63f38b9897c310948f44eb497b56d92eb31f83b0b62dab3ab5b8da7a118e525a"
-    end
-
-    on_intel do
-      url "https://server.wuvex.net/releases/v0.9.0/wuvex-v0.9.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "5a2db954b5e0e2cff98b90a6a13affa123f1d03dde0c6e99e77f6466e83e1cc3"
     end
   end
 
@@ -101,9 +95,9 @@ class WuvexServer < Formula
     bin.install_symlink "wuvex-server" => "wuvex"
   end
 
-  def post_install
-    (var/"wuvex").mkpath
-    (etc/"wuvex").mkpath
+  post_install_steps do
+    mkdir_p "wuvex", base: :var
+    mkdir_p "wuvex", base: :etc
   end
 
   def caveats
