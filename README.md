@@ -1,6 +1,6 @@
 # Wuvex Homebrew Tap
 
-Official Homebrew tap for **Wuvex** (`wuvex-server` v0.9.0).
+Official Homebrew tap for **Wuvex** (`wuvex-server` v0.9.1).
 
 ## Install
 
