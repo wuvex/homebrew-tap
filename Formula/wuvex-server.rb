@@ -4,18 +4,18 @@
 class WuvexServer < Formula
   desc "Self-hosted media server for movies, TV shows, and music videos"
   homepage "https://server.wuvex.net"
-  version "0.9.3"
+  version "0.9.4"
   license :cannot_represent
 
   if OS.mac?
-    url "https://server.wuvex.net/releases/v0.9.3/wuvex-v0.9.3-universal-apple-darwin.tar.gz"
-    sha256 "0cc897ac2a59c2a97cc68f3d22693b4b5946862afc5a1c6faf6c604b950faa65"
+    url "https://server.wuvex.net/releases/v0.9.4/wuvex-v0.9.4-universal-apple-darwin.tar.gz"
+    sha256 "d9007e7503f48eb9b33202a2c25c0cd99fd8a19bfc49ef5ce880b5085e483c72"
   elsif OS.linux? && Hardware::CPU.arm?
-    url "https://server.wuvex.net/releases/v0.9.3/wuvex-v0.9.3-aarch64-unknown-linux-musl.tar.gz"
-    sha256 "fc25d555a88f6f3e76824c7e15aec64c5ac4147051bd4b7989d8899cdff327e9"
+    url "https://server.wuvex.net/releases/v0.9.4/wuvex-v0.9.4-aarch64-unknown-linux-musl.tar.gz"
+    sha256 "7462711d3cbd74e8fc52f578814859eec46a71eaac205fbc765daf16412f38f2"
   elsif OS.linux?
-    url "https://server.wuvex.net/releases/v0.9.3/wuvex-v0.9.3-x86_64-unknown-linux-musl.tar.gz"
-    sha256 "5e6c2bcc027eef4a5f7959b5379be46cd0cc469c4b76f391dbaa3422101021fd"
+    url "https://server.wuvex.net/releases/v0.9.4/wuvex-v0.9.4-x86_64-unknown-linux-musl.tar.gz"
+    sha256 "fdea54cab3ee55ce185347774b5cc8a819a9d66b5e70eb88277deca14ebbb4fd"
   end
 
   livecheck do
